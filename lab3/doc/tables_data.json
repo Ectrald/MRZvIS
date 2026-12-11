@@ -1,0 +1,1507 @@
+{
+  "exp_a1_window_size_mse": {
+    "windows": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "records": {
+      "periodic": [
+        {
+          "p": 2,
+          "Q": 10,
+          "train_rmse": 0.000241,
+          "forecast_scaled_rmse": 0.00794,
+          "forecast_nrmse": 0.99
+        },
+        {
+          "p": 3,
+          "Q": 9,
+          "train_rmse": 0.001054,
+          "forecast_scaled_rmse": 0.00098,
+          "forecast_nrmse": 0.12
+        },
+        {
+          "p": 4,
+          "Q": 8,
+          "train_rmse": 0.000496,
+          "forecast_scaled_rmse": 0.01643,
+          "forecast_nrmse": 2.05
+        },
+        {
+          "p": 5,
+          "Q": 7,
+          "train_rmse": 0.000134,
+          "forecast_scaled_rmse": 0.04349,
+          "forecast_nrmse": 5.44
+        },
+        {
+          "p": 6,
+          "Q": 6,
+          "train_rmse": 9.2e-05,
+          "forecast_scaled_rmse": 0.05337,
+          "forecast_nrmse": 6.67
+        },
+        {
+          "p": 7,
+          "Q": 5,
+          "train_rmse": 8.4e-05,
+          "forecast_scaled_rmse": 0.1494,
+          "forecast_nrmse": 18.68
+        }
+      ],
+      "arithmetic": [
+        {
+          "p": 2,
+          "Q": 10,
+          "train_rmse": 0.001529,
+          "forecast_scaled_rmse": 0.00283,
+          "forecast_nrmse": 0.35
+        },
+        {
+          "p": 3,
+          "Q": 9,
+          "train_rmse": 0.002338,
+          "forecast_scaled_rmse": 0.01264,
+          "forecast_nrmse": 1.58
+        },
+        {
+          "p": 4,
+          "Q": 8,
+          "train_rmse": 0.000104,
+          "forecast_scaled_rmse": 0.00098,
+          "forecast_nrmse": 0.12
+        },
+        {
+          "p": 5,
+          "Q": 7,
+          "train_rmse": 0.001214,
+          "forecast_scaled_rmse": 0.01065,
+          "forecast_nrmse": 1.33
+        },
+        {
+          "p": 6,
+          "Q": 6,
+          "train_rmse": 0.001512,
+          "forecast_scaled_rmse": 0.01151,
+          "forecast_nrmse": 1.44
+        },
+        {
+          "p": 7,
+          "Q": 5,
+          "train_rmse": 0.000447,
+          "forecast_scaled_rmse": 0.03842,
+          "forecast_nrmse": 4.8
+        }
+      ],
+      "squares": [
+        {
+          "p": 2,
+          "Q": 10,
+          "train_rmse": 0.003994,
+          "forecast_scaled_rmse": 0.05098,
+          "forecast_nrmse": 6.37
+        },
+        {
+          "p": 3,
+          "Q": 9,
+          "train_rmse": 0.001717,
+          "forecast_scaled_rmse": 0.02162,
+          "forecast_nrmse": 2.7
+        },
+        {
+          "p": 4,
+          "Q": 8,
+          "train_rmse": 0.000571,
+          "forecast_scaled_rmse": 0.01625,
+          "forecast_nrmse": 2.03
+        },
+        {
+          "p": 5,
+          "Q": 7,
+          "train_rmse": 0.001443,
+          "forecast_scaled_rmse": 0.03691,
+          "forecast_nrmse": 4.61
+        },
+        {
+          "p": 6,
+          "Q": 6,
+          "train_rmse": 0.001375,
+          "forecast_scaled_rmse": 0.03148,
+          "forecast_nrmse": 3.93
+        },
+        {
+          "p": 7,
+          "Q": 5,
+          "train_rmse": 0.000312,
+          "forecast_scaled_rmse": 0.03267,
+          "forecast_nrmse": 4.08
+        }
+      ],
+      "fibonacci": [
+        {
+          "p": 2,
+          "Q": 10,
+          "train_rmse": 0.001011,
+          "forecast_scaled_rmse": 0.04243,
+          "forecast_nrmse": 5.3
+        },
+        {
+          "p": 3,
+          "Q": 9,
+          "train_rmse": 0.000726,
+          "forecast_scaled_rmse": 0.15065,
+          "forecast_nrmse": 18.83
+        },
+        {
+          "p": 4,
+          "Q": 8,
+          "train_rmse": 0.001201,
+          "forecast_scaled_rmse": 0.22297,
+          "forecast_nrmse": 27.87
+        },
+        {
+          "p": 5,
+          "Q": 7,
+          "train_rmse": 0.001235,
+          "forecast_scaled_rmse": 0.04942,
+          "forecast_nrmse": 6.18
+        },
+        {
+          "p": 6,
+          "Q": 6,
+          "train_rmse": 0.002099,
+          "forecast_scaled_rmse": 0.17874,
+          "forecast_nrmse": 22.34
+        },
+        {
+          "p": 7,
+          "Q": 5,
+          "train_rmse": 0.001526,
+          "forecast_scaled_rmse": 0.40881,
+          "forecast_nrmse": 51.1
+        }
+      ],
+      "harmonic": [
+        {
+          "p": 2,
+          "Q": 10,
+          "train_rmse": 0.000567,
+          "forecast_scaled_rmse": 0.00524,
+          "forecast_nrmse": 0.65
+        },
+        {
+          "p": 3,
+          "Q": 9,
+          "train_rmse": 0.0006,
+          "forecast_scaled_rmse": 0.00301,
+          "forecast_nrmse": 0.38
+        },
+        {
+          "p": 4,
+          "Q": 8,
+          "train_rmse": 0.000246,
+          "forecast_scaled_rmse": 0.00547,
+          "forecast_nrmse": 0.68
+        },
+        {
+          "p": 5,
+          "Q": 7,
+          "train_rmse": 0.000205,
+          "forecast_scaled_rmse": 0.00446,
+          "forecast_nrmse": 0.56
+        },
+        {
+          "p": 6,
+          "Q": 6,
+          "train_rmse": 0.000324,
+          "forecast_scaled_rmse": 0.00203,
+          "forecast_nrmse": 0.25
+        },
+        {
+          "p": 7,
+          "Q": 5,
+          "train_rmse": 9.9e-05,
+          "forecast_scaled_rmse": 0.01067,
+          "forecast_nrmse": 1.33
+        }
+      ]
+    }
+  },
+  "exp_a2_window_size_samples": {
+    "lengths": [
+      10,
+      12,
+      16,
+      20
+    ],
+    "windows": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "records": {
+      "10": [
+        {
+          "p": 2,
+          "Q": 8,
+          "train_rmse": 0.00349,
+          "forecast_scaled_rmse": 0.05991,
+          "forecast_nrmse": 7.49
+        },
+        {
+          "p": 3,
+          "Q": 7,
+          "train_rmse": 0.000379,
+          "forecast_scaled_rmse": 0.01963,
+          "forecast_nrmse": 2.45
+        },
+        {
+          "p": 4,
+          "Q": 6,
+          "train_rmse": 0.000331,
+          "forecast_scaled_rmse": 0.02099,
+          "forecast_nrmse": 2.62
+        },
+        {
+          "p": 5,
+          "Q": 5,
+          "train_rmse": 0.000733,
+          "forecast_scaled_rmse": 0.03719,
+          "forecast_nrmse": 4.65
+        },
+        {
+          "p": 6,
+          "Q": 4,
+          "train_rmse": 0.001435,
+          "forecast_scaled_rmse": 0.05455,
+          "forecast_nrmse": 6.82
+        }
+      ],
+      "12": [
+        {
+          "p": 2,
+          "Q": 10,
+          "train_rmse": 0.003994,
+          "forecast_scaled_rmse": 0.05098,
+          "forecast_nrmse": 6.37
+        },
+        {
+          "p": 3,
+          "Q": 9,
+          "train_rmse": 0.001717,
+          "forecast_scaled_rmse": 0.02162,
+          "forecast_nrmse": 2.7
+        },
+        {
+          "p": 4,
+          "Q": 8,
+          "train_rmse": 0.000571,
+          "forecast_scaled_rmse": 0.01625,
+          "forecast_nrmse": 2.03
+        },
+        {
+          "p": 5,
+          "Q": 7,
+          "train_rmse": 0.001443,
+          "forecast_scaled_rmse": 0.03691,
+          "forecast_nrmse": 4.61
+        },
+        {
+          "p": 6,
+          "Q": 6,
+          "train_rmse": 0.001375,
+          "forecast_scaled_rmse": 0.03148,
+          "forecast_nrmse": 3.93
+        }
+      ],
+      "16": [
+        {
+          "p": 2,
+          "Q": 14,
+          "train_rmse": 0.004653,
+          "forecast_scaled_rmse": 0.0335,
+          "forecast_nrmse": 4.19
+        },
+        {
+          "p": 3,
+          "Q": 13,
+          "train_rmse": 0.001633,
+          "forecast_scaled_rmse": 0.02167,
+          "forecast_nrmse": 2.71
+        },
+        {
+          "p": 4,
+          "Q": 12,
+          "train_rmse": 0.001251,
+          "forecast_scaled_rmse": 0.01054,
+          "forecast_nrmse": 1.32
+        },
+        {
+          "p": 5,
+          "Q": 11,
+          "train_rmse": 0.001697,
+          "forecast_scaled_rmse": 0.01926,
+          "forecast_nrmse": 2.41
+        },
+        {
+          "p": 6,
+          "Q": 10,
+          "train_rmse": 0.002611,
+          "forecast_scaled_rmse": 0.02624,
+          "forecast_nrmse": 3.28
+        }
+      ],
+      "20": [
+        {
+          "p": 2,
+          "Q": 18,
+          "train_rmse": 0.005507,
+          "forecast_scaled_rmse": 0.02917,
+          "forecast_nrmse": 3.65
+        },
+        {
+          "p": 3,
+          "Q": 17,
+          "train_rmse": 0.001664,
+          "forecast_scaled_rmse": 0.01143,
+          "forecast_nrmse": 1.43
+        },
+        {
+          "p": 4,
+          "Q": 16,
+          "train_rmse": 0.001506,
+          "forecast_scaled_rmse": 0.02668,
+          "forecast_nrmse": 3.34
+        },
+        {
+          "p": 5,
+          "Q": 15,
+          "train_rmse": 0.003358,
+          "forecast_scaled_rmse": 0.01988,
+          "forecast_nrmse": 2.48
+        },
+        {
+          "p": 6,
+          "Q": 14,
+          "train_rmse": 0.003625,
+          "forecast_scaled_rmse": 0.02392,
+          "forecast_nrmse": 2.99
+        }
+      ]
+    }
+  },
+  "exp_b1_context_neurons": {
+    "elman_sweep": {
+      "periodic": [
+        {
+          "k_e": 0,
+          "k_j": 1,
+          "k_total": 1,
+          "train_rmse": 9.2e-05,
+          "forecast_scaled_rmse": 0.00013,
+          "forecast_nrmse": 0.02
+        },
+        {
+          "k_e": 2,
+          "k_j": 1,
+          "k_total": 3,
+          "train_rmse": 0.00122,
+          "forecast_scaled_rmse": 0.00173,
+          "forecast_nrmse": 0.22
+        },
+        {
+          "k_e": 4,
+          "k_j": 1,
+          "k_total": 5,
+          "train_rmse": 0.00075,
+          "forecast_scaled_rmse": 0.00093,
+          "forecast_nrmse": 0.12
+        },
+        {
+          "k_e": 6,
+          "k_j": 1,
+          "k_total": 7,
+          "train_rmse": 0.000283,
+          "forecast_scaled_rmse": 0.01571,
+          "forecast_nrmse": 1.96
+        },
+        {
+          "k_e": 8,
+          "k_j": 1,
+          "k_total": 9,
+          "train_rmse": 0.000453,
+          "forecast_scaled_rmse": 0.007,
+          "forecast_nrmse": 0.87
+        },
+        {
+          "k_e": 10,
+          "k_j": 1,
+          "k_total": 11,
+          "train_rmse": 0.000114,
+          "forecast_scaled_rmse": 0.02873,
+          "forecast_nrmse": 3.59
+        },
+        {
+          "k_e": 12,
+          "k_j": 1,
+          "k_total": 13,
+          "train_rmse": 9.3e-05,
+          "forecast_scaled_rmse": 0.05216,
+          "forecast_nrmse": 6.52
+        }
+      ],
+      "squares": [
+        {
+          "k_e": 0,
+          "k_j": 1,
+          "k_total": 1,
+          "train_rmse": 0.003571,
+          "forecast_scaled_rmse": 0.03378,
+          "forecast_nrmse": 4.22
+        },
+        {
+          "k_e": 2,
+          "k_j": 1,
+          "k_total": 3,
+          "train_rmse": 0.002632,
+          "forecast_scaled_rmse": 0.03589,
+          "forecast_nrmse": 4.49
+        },
+        {
+          "k_e": 4,
+          "k_j": 1,
+          "k_total": 5,
+          "train_rmse": 0.000879,
+          "forecast_scaled_rmse": 0.02015,
+          "forecast_nrmse": 2.52
+        },
+        {
+          "k_e": 6,
+          "k_j": 1,
+          "k_total": 7,
+          "train_rmse": 0.001222,
+          "forecast_scaled_rmse": 0.01808,
+          "forecast_nrmse": 2.26
+        },
+        {
+          "k_e": 8,
+          "k_j": 1,
+          "k_total": 9,
+          "train_rmse": 0.001574,
+          "forecast_scaled_rmse": 0.03892,
+          "forecast_nrmse": 4.87
+        },
+        {
+          "k_e": 10,
+          "k_j": 1,
+          "k_total": 11,
+          "train_rmse": 0.001659,
+          "forecast_scaled_rmse": 0.02183,
+          "forecast_nrmse": 2.73
+        },
+        {
+          "k_e": 12,
+          "k_j": 1,
+          "k_total": 13,
+          "train_rmse": 0.001729,
+          "forecast_scaled_rmse": 0.03819,
+          "forecast_nrmse": 4.77
+        }
+      ],
+      "fibonacci": [
+        {
+          "k_e": 0,
+          "k_j": 1,
+          "k_total": 1,
+          "train_rmse": 0.000481,
+          "forecast_scaled_rmse": 0.11073,
+          "forecast_nrmse": 13.84
+        },
+        {
+          "k_e": 2,
+          "k_j": 1,
+          "k_total": 3,
+          "train_rmse": 0.004195,
+          "forecast_scaled_rmse": 0.09578,
+          "forecast_nrmse": 11.97
+        },
+        {
+          "k_e": 4,
+          "k_j": 1,
+          "k_total": 5,
+          "train_rmse": 0.000274,
+          "forecast_scaled_rmse": 0.20002,
+          "forecast_nrmse": 25.0
+        },
+        {
+          "k_e": 6,
+          "k_j": 1,
+          "k_total": 7,
+          "train_rmse": 0.000868,
+          "forecast_scaled_rmse": 0.09702,
+          "forecast_nrmse": 12.13
+        },
+        {
+          "k_e": 8,
+          "k_j": 1,
+          "k_total": 9,
+          "train_rmse": 0.000977,
+          "forecast_scaled_rmse": 0.02422,
+          "forecast_nrmse": 3.03
+        },
+        {
+          "k_e": 10,
+          "k_j": 1,
+          "k_total": 11,
+          "train_rmse": 0.000932,
+          "forecast_scaled_rmse": 0.19444,
+          "forecast_nrmse": 24.3
+        },
+        {
+          "k_e": 12,
+          "k_j": 1,
+          "k_total": 13,
+          "train_rmse": 0.000528,
+          "forecast_scaled_rmse": 0.31052,
+          "forecast_nrmse": 38.81
+        }
+      ],
+      "harmonic": [
+        {
+          "k_e": 0,
+          "k_j": 1,
+          "k_total": 1,
+          "train_rmse": 0.001405,
+          "forecast_scaled_rmse": 0.00527,
+          "forecast_nrmse": 0.66
+        },
+        {
+          "k_e": 2,
+          "k_j": 1,
+          "k_total": 3,
+          "train_rmse": 0.001015,
+          "forecast_scaled_rmse": 0.00351,
+          "forecast_nrmse": 0.44
+        },
+        {
+          "k_e": 4,
+          "k_j": 1,
+          "k_total": 5,
+          "train_rmse": 0.000212,
+          "forecast_scaled_rmse": 0.00245,
+          "forecast_nrmse": 0.31
+        },
+        {
+          "k_e": 6,
+          "k_j": 1,
+          "k_total": 7,
+          "train_rmse": 0.000288,
+          "forecast_scaled_rmse": 0.00239,
+          "forecast_nrmse": 0.3
+        },
+        {
+          "k_e": 8,
+          "k_j": 1,
+          "k_total": 9,
+          "train_rmse": 0.001014,
+          "forecast_scaled_rmse": 0.00444,
+          "forecast_nrmse": 0.56
+        },
+        {
+          "k_e": 10,
+          "k_j": 1,
+          "k_total": 11,
+          "train_rmse": 0.000489,
+          "forecast_scaled_rmse": 0.00328,
+          "forecast_nrmse": 0.41
+        },
+        {
+          "k_e": 12,
+          "k_j": 1,
+          "k_total": 13,
+          "train_rmse": 0.000167,
+          "forecast_scaled_rmse": 0.00191,
+          "forecast_nrmse": 0.24
+        }
+      ]
+    },
+    "architectures": [
+      {
+        "config": "MLP (0+0)",
+        "k_e": 0,
+        "k_j": 0,
+        "mean_forecast_rmse": 0.0126,
+        "mean_nrmse": 1.57
+      },
+      {
+        "config": "Джордан (0+1)",
+        "k_e": 0,
+        "k_j": 1,
+        "mean_forecast_rmse": 0.03748,
+        "mean_nrmse": 4.68
+      },
+      {
+        "config": "Джордан-3 (0+3)",
+        "k_e": 0,
+        "k_j": 3,
+        "mean_forecast_rmse": 0.01816,
+        "mean_nrmse": 2.27
+      },
+      {
+        "config": "Элман (12+0)",
+        "k_e": 12,
+        "k_j": 0,
+        "mean_forecast_rmse": 0.03496,
+        "mean_nrmse": 4.37
+      },
+      {
+        "config": "Дж.-Элм. (12+1)",
+        "k_e": 12,
+        "k_j": 1,
+        "mean_forecast_rmse": 0.1007,
+        "mean_nrmse": 12.59
+      },
+      {
+        "config": "Дж.-Элм.+ (12+3)",
+        "k_e": 12,
+        "k_j": 3,
+        "mean_forecast_rmse": 0.15162,
+        "mean_nrmse": 18.95
+      }
+    ]
+  },
+  "exp_b2_hidden_neurons": {
+    "hidden_sizes": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      16,
+      24
+    ],
+    "by_sequence": {
+      "periodic": [
+        {
+          "h": 2,
+          "train_rmse": 0.002491,
+          "forecast_scaled_rmse": 0.00293,
+          "forecast_nrmse": 0.37,
+          "mean_time_ms": 299.65
+        },
+        {
+          "h": 4,
+          "train_rmse": 0.001911,
+          "forecast_scaled_rmse": 0.00485,
+          "forecast_nrmse": 0.61,
+          "mean_time_ms": 272.46
+        },
+        {
+          "h": 6,
+          "train_rmse": 0.001119,
+          "forecast_scaled_rmse": 0.00147,
+          "forecast_nrmse": 0.18,
+          "mean_time_ms": 307.81
+        },
+        {
+          "h": 8,
+          "train_rmse": 0.000496,
+          "forecast_scaled_rmse": 0.01643,
+          "forecast_nrmse": 2.05,
+          "mean_time_ms": 198.3
+        },
+        {
+          "h": 12,
+          "train_rmse": 9.3e-05,
+          "forecast_scaled_rmse": 0.05216,
+          "forecast_nrmse": 6.52,
+          "mean_time_ms": 91.23
+        },
+        {
+          "h": 16,
+          "train_rmse": 8.8e-05,
+          "forecast_scaled_rmse": 0.03106,
+          "forecast_nrmse": 3.88,
+          "mean_time_ms": 118.57
+        },
+        {
+          "h": 24,
+          "train_rmse": 9e-05,
+          "forecast_scaled_rmse": 0.01829,
+          "forecast_nrmse": 2.29,
+          "mean_time_ms": 59.77
+        }
+      ],
+      "squares": [
+        {
+          "h": 2,
+          "train_rmse": 0.005311,
+          "forecast_scaled_rmse": 0.05679,
+          "forecast_nrmse": 7.1,
+          "mean_time_ms": 259.76
+        },
+        {
+          "h": 4,
+          "train_rmse": 0.002331,
+          "forecast_scaled_rmse": 0.02688,
+          "forecast_nrmse": 3.36,
+          "mean_time_ms": 258.59
+        },
+        {
+          "h": 6,
+          "train_rmse": 0.003583,
+          "forecast_scaled_rmse": 0.02805,
+          "forecast_nrmse": 3.51,
+          "mean_time_ms": 264.81
+        },
+        {
+          "h": 8,
+          "train_rmse": 0.000571,
+          "forecast_scaled_rmse": 0.01625,
+          "forecast_nrmse": 2.03,
+          "mean_time_ms": 226.86
+        },
+        {
+          "h": 12,
+          "train_rmse": 0.001729,
+          "forecast_scaled_rmse": 0.03819,
+          "forecast_nrmse": 4.77,
+          "mean_time_ms": 218.23
+        },
+        {
+          "h": 16,
+          "train_rmse": 0.000108,
+          "forecast_scaled_rmse": 0.0352,
+          "forecast_nrmse": 4.4,
+          "mean_time_ms": 184.5
+        },
+        {
+          "h": 24,
+          "train_rmse": 0.000904,
+          "forecast_scaled_rmse": 0.03088,
+          "forecast_nrmse": 3.86,
+          "mean_time_ms": 271.95
+        }
+      ],
+      "fibonacci": [
+        {
+          "h": 2,
+          "train_rmse": 0.001,
+          "forecast_scaled_rmse": 0.00505,
+          "forecast_nrmse": 0.63,
+          "mean_time_ms": 257.76
+        },
+        {
+          "h": 4,
+          "train_rmse": 0.00264,
+          "forecast_scaled_rmse": 0.17812,
+          "forecast_nrmse": 22.26,
+          "mean_time_ms": 254.72
+        },
+        {
+          "h": 6,
+          "train_rmse": 0.001065,
+          "forecast_scaled_rmse": 0.12554,
+          "forecast_nrmse": 15.69,
+          "mean_time_ms": 256.08
+        },
+        {
+          "h": 8,
+          "train_rmse": 0.001201,
+          "forecast_scaled_rmse": 0.22297,
+          "forecast_nrmse": 27.87,
+          "mean_time_ms": 274.51
+        },
+        {
+          "h": 12,
+          "train_rmse": 0.000528,
+          "forecast_scaled_rmse": 0.31052,
+          "forecast_nrmse": 38.81,
+          "mean_time_ms": 199.43
+        },
+        {
+          "h": 16,
+          "train_rmse": 0.000491,
+          "forecast_scaled_rmse": 0.3278,
+          "forecast_nrmse": 40.98,
+          "mean_time_ms": 232.75
+        },
+        {
+          "h": 24,
+          "train_rmse": 0.000123,
+          "forecast_scaled_rmse": 0.28302,
+          "forecast_nrmse": 35.38,
+          "mean_time_ms": 152.22
+        }
+      ],
+      "harmonic": [
+        {
+          "h": 2,
+          "train_rmse": 0.001882,
+          "forecast_scaled_rmse": 0.00895,
+          "forecast_nrmse": 1.12,
+          "mean_time_ms": 258.58
+        },
+        {
+          "h": 4,
+          "train_rmse": 0.001361,
+          "forecast_scaled_rmse": 0.00566,
+          "forecast_nrmse": 0.71,
+          "mean_time_ms": 277.38
+        },
+        {
+          "h": 6,
+          "train_rmse": 0.000576,
+          "forecast_scaled_rmse": 0.00547,
+          "forecast_nrmse": 0.68,
+          "mean_time_ms": 257.45
+        },
+        {
+          "h": 8,
+          "train_rmse": 0.000246,
+          "forecast_scaled_rmse": 0.00547,
+          "forecast_nrmse": 0.68,
+          "mean_time_ms": 265.81
+        },
+        {
+          "h": 12,
+          "train_rmse": 0.000167,
+          "forecast_scaled_rmse": 0.00191,
+          "forecast_nrmse": 0.24,
+          "mean_time_ms": 240.85
+        },
+        {
+          "h": 16,
+          "train_rmse": 0.000127,
+          "forecast_scaled_rmse": 0.00374,
+          "forecast_nrmse": 0.47,
+          "mean_time_ms": 138.82
+        },
+        {
+          "h": 24,
+          "train_rmse": 0.000197,
+          "forecast_scaled_rmse": 0.00383,
+          "forecast_nrmse": 0.48,
+          "mean_time_ms": 216.94
+        }
+      ]
+    },
+    "by_effector": {
+      "leaky_relu": [
+        {
+          "h": 2,
+          "mean_forecast_rmse": 0.01843
+        },
+        {
+          "h": 4,
+          "mean_forecast_rmse": 0.05388
+        },
+        {
+          "h": 6,
+          "mean_forecast_rmse": 0.04013
+        },
+        {
+          "h": 8,
+          "mean_forecast_rmse": 0.06528
+        },
+        {
+          "h": 12,
+          "mean_forecast_rmse": 0.1007
+        },
+        {
+          "h": 16,
+          "mean_forecast_rmse": 0.09945
+        },
+        {
+          "h": 24,
+          "mean_forecast_rmse": 0.084
+        }
+      ],
+      "linear": [
+        {
+          "h": 2,
+          "mean_forecast_rmse": 0.01867
+        },
+        {
+          "h": 4,
+          "mean_forecast_rmse": 0.05294
+        },
+        {
+          "h": 6,
+          "mean_forecast_rmse": 0.05356
+        },
+        {
+          "h": 8,
+          "mean_forecast_rmse": 0.07709
+        },
+        {
+          "h": 12,
+          "mean_forecast_rmse": 0.06249
+        },
+        {
+          "h": 16,
+          "mean_forecast_rmse": 0.04574
+        },
+        {
+          "h": 24,
+          "mean_forecast_rmse": 0.06905
+        }
+      ]
+    }
+  },
+  "exp_c1_context_reset": {
+    "comparison": [
+      {
+        "sequence": "periodic",
+        "label": "Периодическая (1,0,-1,0)",
+        "reset_train_rmse": 0.000547,
+        "reset_forecast_rmse": 0.01651,
+        "reset_nrmse": 2.06,
+        "keep_train_rmse": 8.5e-05,
+        "keep_forecast_rmse": 0.0795,
+        "keep_nrmse": 9.94
+      },
+      {
+        "sequence": "geom_decay",
+        "label": "Убыв. геом. (2^-n)",
+        "reset_train_rmse": 0.00021,
+        "reset_forecast_rmse": 0.00086,
+        "reset_nrmse": 0.11,
+        "keep_train_rmse": 0.000806,
+        "keep_forecast_rmse": 0.0018,
+        "keep_nrmse": 0.22
+      },
+      {
+        "sequence": "harmonic",
+        "label": "Гармоническая (1/n)",
+        "reset_train_rmse": 0.000292,
+        "reset_forecast_rmse": 0.00555,
+        "reset_nrmse": 0.69,
+        "keep_train_rmse": 0.000326,
+        "keep_forecast_rmse": 0.00698,
+        "keep_nrmse": 0.87
+      },
+      {
+        "sequence": "arithmetic",
+        "label": "Арифметическая (n)",
+        "reset_train_rmse": 0.000107,
+        "reset_forecast_rmse": 0.00102,
+        "reset_nrmse": 0.13,
+        "keep_train_rmse": 0.000757,
+        "keep_forecast_rmse": 0.09417,
+        "keep_nrmse": 11.77
+      },
+      {
+        "sequence": "squares",
+        "label": "Квадраты (n^2)",
+        "reset_train_rmse": 0.000728,
+        "reset_forecast_rmse": 0.01654,
+        "reset_nrmse": 2.07,
+        "keep_train_rmse": 0.001349,
+        "keep_forecast_rmse": 0.03501,
+        "keep_nrmse": 4.38
+      },
+      {
+        "sequence": "fibonacci",
+        "label": "Фибоначчи",
+        "reset_train_rmse": 0.001299,
+        "reset_forecast_rmse": 0.22602,
+        "reset_nrmse": 28.25,
+        "keep_train_rmse": 0.000467,
+        "keep_forecast_rmse": 0.61155,
+        "keep_nrmse": 76.44
+      }
+    ]
+  },
+  "exp_c2_epochs_convergence": {
+    "checkpoints": [
+      50,
+      100,
+      200,
+      400,
+      600,
+      800
+    ],
+    "by_lr": {
+      "0.002": {
+        "50": 0.0036888,
+        "100": 0.0010252,
+        "200": 0.0002213,
+        "400": 0.0001139,
+        "600": 6.7e-05,
+        "800": 3.83e-05
+      },
+      "0.005": {
+        "50": 0.0006121,
+        "100": 0.0001785,
+        "200": 7.44e-05,
+        "400": 2.02e-05,
+        "600": 9.6e-06,
+        "800": 5.8e-06
+      },
+      "0.01": {
+        "50": 0.0004099,
+        "100": 5.02e-05,
+        "200": 2.32e-05,
+        "400": 8.9e-06,
+        "600": 3.8e-06,
+        "800": 1.3e-06
+      },
+      "0.02": {
+        "50": 5.02e-05,
+        "100": 1.79e-05,
+        "200": 1.22e-05,
+        "400": 5.4e-06,
+        "600": 2.4e-06,
+        "800": 1.6e-06
+      }
+    },
+    "by_alpha": {
+      "0.01": {
+        "50": 0.0003925,
+        "100": 5.15e-05,
+        "200": 2.4e-05,
+        "400": 8e-06,
+        "600": 3.6e-06,
+        "800": 1.5e-06
+      },
+      "0.05": {
+        "50": 0.0004099,
+        "100": 5.02e-05,
+        "200": 2.32e-05,
+        "400": 8.9e-06,
+        "600": 3.8e-06,
+        "800": 1.3e-06
+      },
+      "0.1": {
+        "50": 0.0004271,
+        "100": 6.04e-05,
+        "200": 2.35e-05,
+        "400": 9.9e-06,
+        "600": 4e-06,
+        "800": 1.5e-06
+      },
+      "0.2": {
+        "50": 0.0003465,
+        "100": 6.47e-05,
+        "200": 2.67e-05,
+        "400": 1.12e-05,
+        "600": 4.8e-06,
+        "800": 2.1e-06
+      }
+    }
+  },
+  "exp_d1_all_sequences_benchmark": {
+    "rows": [
+      {
+        "sequence": "geom_decay",
+        "label": "Убыв. геом. (2^-n)",
+        "minmax_leaky_train_rmse": 0.00017,
+        "minmax_leaky_fc_rmse": 0.00066,
+        "minmax_leaky_nrmse": 0.08,
+        "minmax_leaky_time_ms": 251.86,
+        "minmax_linear_nrmse": 0.08,
+        "log_leaky_fc_rmse": 0.00069,
+        "log_leaky_nrmse": 0.09,
+        "best_pred_minmax": [
+          0.0002571473362864658,
+          0.0001377544449044486,
+          7.688847891457136e-05
+        ],
+        "best_pred_log": [
+          0.0002911513352418906,
+          0.0001872313955950823,
+          0.0001274903555507521
+        ],
+        "true_future": [
+          0.000244140625,
+          0.0001220703125,
+          6.103515625e-05
+        ]
+      },
+      {
+        "sequence": "harmonic",
+        "label": "Гармоническая (1/n)",
+        "minmax_leaky_train_rmse": 0.000217,
+        "minmax_leaky_fc_rmse": 0.00539,
+        "minmax_leaky_nrmse": 0.67,
+        "minmax_leaky_time_ms": 282.77,
+        "minmax_linear_nrmse": 0.57,
+        "log_leaky_fc_rmse": 0.00642,
+        "log_leaky_nrmse": 0.8,
+        "best_pred_minmax": [
+          0.07702891023791973,
+          0.07280455056678867,
+          0.0699172216244061
+        ],
+        "best_pred_log": [
+          0.07139321707412488,
+          0.07016825949837802,
+          0.06263021842770174
+        ],
+        "true_future": [
+          0.07692307692307693,
+          0.07142857142857142,
+          0.06666666666666667
+        ]
+      },
+      {
+        "sequence": "periodic",
+        "label": "Периодическая (1,0,-1,0)",
+        "minmax_leaky_train_rmse": 0.000454,
+        "minmax_leaky_fc_rmse": 0.01635,
+        "minmax_leaky_nrmse": 2.04,
+        "minmax_leaky_time_ms": 210.42,
+        "minmax_linear_nrmse": 3.36,
+        "log_leaky_fc_rmse": 0.01635,
+        "log_leaky_nrmse": 2.04,
+        "best_pred_minmax": [
+          1.0010506479446208,
+          0.0014674337978231033,
+          -1.0003906660683586
+        ],
+        "best_pred_log": [
+          1.0014570378033116,
+          0.0010176650696707683,
+          -1.000541651500994
+        ],
+        "true_future": [
+          1.0,
+          0.0,
+          -1.0
+        ]
+      },
+      {
+        "sequence": "aperiodic",
+        "label": "Апериод. импульсы",
+        "minmax_leaky_train_rmse": 7.9e-05,
+        "minmax_leaky_fc_rmse": 0.51232,
+        "minmax_leaky_nrmse": 64.04,
+        "minmax_leaky_time_ms": 115.11,
+        "minmax_linear_nrmse": 59.46,
+        "log_leaky_fc_rmse": 0.51232,
+        "log_leaky_nrmse": 64.04,
+        "best_pred_minmax": [
+          0.34400349946840797,
+          0.4584496852533369,
+          0.174127584146009
+        ],
+        "best_pred_log": [
+          0.2692739648262251,
+          0.37406445992148657,
+          0.12828191219421733
+        ],
+        "true_future": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "sequence": "arithmetic",
+        "label": "Арифметическая (n)",
+        "minmax_leaky_train_rmse": 0.000103,
+        "minmax_leaky_fc_rmse": 0.00097,
+        "minmax_leaky_nrmse": 0.12,
+        "minmax_leaky_time_ms": 185.73,
+        "minmax_linear_nrmse": 0.1,
+        "log_leaky_fc_rmse": 0.02671,
+        "log_leaky_nrmse": 3.34,
+        "best_pred_minmax": [
+          12.99966439414104,
+          13.999218248624747,
+          14.998765050481348
+        ],
+        "best_pred_log": [
+          12.88204140502108,
+          13.852262617330618,
+          14.843520455859244
+        ],
+        "true_future": [
+          13.0,
+          14.0,
+          15.0
+        ]
+      },
+      {
+        "sequence": "squares",
+        "label": "Квадраты (n^2)",
+        "minmax_leaky_train_rmse": 0.000449,
+        "minmax_leaky_fc_rmse": 0.01589,
+        "minmax_leaky_nrmse": 1.99,
+        "minmax_leaky_time_ms": 240.14,
+        "minmax_linear_nrmse": 4.28,
+        "log_leaky_fc_rmse": 0.02858,
+        "log_leaky_nrmse": 3.57,
+        "best_pred_minmax": [
+          168.71626413275106,
+          195.42498514427962,
+          224.892236712475
+        ],
+        "best_pred_log": [
+          165.7805267768552,
+          191.81247170486571,
+          220.41284898615052
+        ],
+        "true_future": [
+          169.0,
+          196.0,
+          225.0
+        ]
+      },
+      {
+        "sequence": "fibonacci",
+        "label": "Фибоначчи",
+        "minmax_leaky_train_rmse": 0.00111,
+        "minmax_leaky_fc_rmse": 0.22038,
+        "minmax_leaky_nrmse": 27.55,
+        "minmax_leaky_time_ms": 299.05,
+        "minmax_linear_nrmse": 29.89,
+        "log_leaky_fc_rmse": 0.00493,
+        "log_leaky_nrmse": 0.62,
+        "best_pred_minmax": [
+          377.3927338091311,
+          602.0910273240945,
+          945.1542577791707
+        ],
+        "best_pred_log": [
+          379.84609155948135,
+          616.9828860601352,
+          1009.400697668523
+        ],
+        "true_future": [
+          377.0,
+          610.0,
+          987.0
+        ]
+      },
+      {
+        "sequence": "geom_grow",
+        "label": "Растущая геом. (2^n)",
+        "minmax_leaky_train_rmse": 0.000294,
+        "minmax_leaky_fc_rmse": 1.07437,
+        "minmax_leaky_nrmse": 134.3,
+        "minmax_leaky_time_ms": 270.61,
+        "minmax_linear_nrmse": 124.97,
+        "log_leaky_fc_rmse": 0.00906,
+        "log_leaky_nrmse": 1.13,
+        "best_pred_minmax": [
+          4099.724255772847,
+          8159.131028495746,
+          16196.87645460589
+        ],
+        "best_pred_log": [
+          4111.668710727805,
+          8233.128233911542,
+          16541.97723564352
+        ],
+        "true_future": [
+          4096.0,
+          8192.0,
+          16384.0
+        ]
+      },
+      {
+        "sequence": "bell",
+        "label": "Числа Белла",
+        "minmax_leaky_train_rmse": 0.007617,
+        "minmax_leaky_fc_rmse": 151.21637,
+        "minmax_leaky_nrmse": 18902.05,
+        "minmax_leaky_time_ms": 263.17,
+        "minmax_linear_nrmse": 18381.82,
+        "log_leaky_fc_rmse": 0.00718,
+        "log_leaky_nrmse": 0.9,
+        "best_pred_minmax": [
+          8120236.91693883,
+          23327962.614078082,
+          31243295.54569965
+        ],
+        "best_pred_log": [
+          26679260.019187264,
+          171347635.70181742,
+          1175710046.0742452
+        ],
+        "true_future": [
+          27644437.0,
+          190899322.0,
+          1382958545.0
+        ]
+      },
+      {
+        "sequence": "factorial",
+        "label": "Факториал (n!)",
+        "minmax_leaky_train_rmse": 0.002792,
+        "minmax_leaky_fc_rmse": 1262.61134,
+        "minmax_leaky_nrmse": 157826.42,
+        "minmax_leaky_time_ms": 256.35,
+        "minmax_linear_nrmse": 157746.96,
+        "log_leaky_fc_rmse": 0.00606,
+        "log_leaky_nrmse": 0.76,
+        "best_pred_minmax": [
+          843496113.7539835,
+          2450159480.5382447,
+          2798678783.027522
+        ],
+        "best_pred_log": [
+          6277134141.940485,
+          90477220272.532,
+          1395586934748.0107
+        ],
+        "true_future": [
+          6227020800.0,
+          87178291200.0,
+          1307674368000.0
+        ]
+      }
+    ]
+  },
+  "exp_d2_forecast_trajectories": {
+    "trajectories": [
+      {
+        "sequence": "periodic",
+        "scaler": "minmax",
+        "true_future": [
+          1.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "pred_future": [
+          1.0011,
+          0.0013,
+          -1.0005,
+          -0.0008
+        ],
+        "nrmse": 1.94
+      },
+      {
+        "sequence": "arithmetic",
+        "scaler": "minmax",
+        "true_future": [
+          13.0,
+          14.0,
+          15.0,
+          16.0
+        ],
+        "pred_future": [
+          12.9997,
+          13.9992,
+          14.9988,
+          15.9982
+        ],
+        "nrmse": 0.2
+      },
+      {
+        "sequence": "squares",
+        "scaler": "minmax",
+        "true_future": [
+          169.0,
+          196.0,
+          225.0,
+          256.0
+        ],
+        "pred_future": [
+          168.7163,
+          195.425,
+          224.8922,
+          257.3825
+        ],
+        "nrmse": 2.61
+      },
+      {
+        "sequence": "fibonacci",
+        "scaler": "log_minmax",
+        "true_future": [
+          377.0,
+          610.0,
+          987.0,
+          1597.0
+        ],
+        "pred_future": [
+          379.3088,
+          615.8117,
+          1005.6498,
+          1639.3318
+        ],
+        "nrmse": 0.72
+      },
+      {
+        "sequence": "aperiodic",
+        "scaler": "minmax",
+        "true_future": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "pred_future": [
+          0.344,
+          0.4584,
+          0.1741,
+          -0.0374
+        ],
+        "nrmse": 56.86
+      },
+      {
+        "sequence": "factorial",
+        "scaler": "log_minmax",
+        "true_future": [
+          6227020800.0,
+          87178291200.0,
+          1307674368000.0,
+          20922789888000.0
+        ],
+        "pred_future": [
+          6290596514.5492,
+          90602154357.8418,
+          1403702191042.2493,
+          24217085948698.504
+        ],
+        "nrmse": 1.16
+      }
+    ],
+    "multi_effector": [
+      {
+        "output_size": 1,
+        "Q": 8,
+        "squares_nrmse": 2.03,
+        "squares_fc_rmse": 0.01625,
+        "periodic_nrmse": 2.05,
+        "periodic_fc_rmse": 0.01643
+      },
+      {
+        "output_size": 2,
+        "Q": 7,
+        "squares_nrmse": 11.85,
+        "squares_fc_rmse": 0.09481,
+        "periodic_nrmse": 21.04,
+        "periodic_fc_rmse": 0.16833
+      },
+      {
+        "output_size": 3,
+        "Q": 6,
+        "squares_nrmse": 18.61,
+        "squares_fc_rmse": 0.1489,
+        "periodic_nrmse": 37.94,
+        "periodic_fc_rmse": 0.30352
+      }
+    ]
+  },
+  "timings_seconds": {
+    "exp_a1_window_size_mse": 24.436,
+    "exp_a2_window_size_samples": 21.117,
+    "exp_b1_context_neurons": 38.78,
+    "exp_b2_hidden_neurons": 56.54,
+    "exp_c1_context_reset": 8.89,
+    "exp_c2_epochs_convergence": 3.531,
+    "exp_d1_all_sequences_benchmark": 22.851,
+    "exp_d2_forecast_trajectories": 10.928
+  },
+  "total_elapsed_seconds": 187.072
+}

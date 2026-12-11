@@ -1,0 +1,62 @@
+\section{Описание результатов тестирования и отладки}
+
+\subsection{Автоматизированная верификация и проверка градиентов BPTT}
+
+В модуле \texttt{main.py} реализован набор автоматизированных тестов (\texttt{--mode self-test}), проверяющих математическую корректность модели:
+\begin{enumerate}
+	\item \textbf{Численная проверка градиентов BPTT методом конечных разностей:} для сети с параметрами $p = 3$, $h = 4$, $m = 2$, $k_E = 3$, $k_J = 2$, $\alpha = 0{,}15$, $\gamma_J = 0{,}25$ сопоставлены аналитические градиенты \texttt{compute\_bptt\_gradients} и центральные разности $(L(\theta + \varepsilon) - L(\theta - \varepsilon)) / (2\varepsilon)$ ($\varepsilon = 10^{-6}$) по всем элементам матриц $W_h, \mathbf{b}_h, W_y, \mathbf{b}_y$ как при эффекторах Leaky ReLU, так и при линейных эффекторах. Максимальное расхождение не превышает $10^{-5}$.
+	\item \textbf{Обратимость масштабирования:} проверено выполнение $\Phi^{-1}(\Phi(\mathbf{a})) \approx \mathbf{a}$ на всех 10 последовательностях длины $15$ для режимов \texttt{minmax} и \texttt{log\_minmax}.
+	\item \textbf{Формула числа обучающих образов:} для $q = 14$, $p \in \{2, 3, 5\}$, $m \in \{1, 2, 3\}$ подтверждено точное совпадение размерности выборки с формулой $Q = q - p - m + 1$.
+	\item \textbf{Качество многошагового авторегрессионного прогноза:} подтверждено достижение $\mathrm{NRMSE} < 3\%$ при 3-шаговом прогнозе с сохранением контекстных нейронов на рядах \texttt{arithmetic}, \texttt{periodic}, \texttt{geom\_decay} и \texttt{fibonacci}.
+	\item \textbf{Режим нескольких эффекторов и сохранения контекста:} подтверждена корректность обучения и 3-шагового прогноза для $m = 3$, $k_E = 6$, $k_J = 3$ с \texttt{linear\_output=True} и \texttt{reset\_context\_per\_epoch=False}.
+\end{enumerate}
+
+\subsection{Траектории многошагового прогноза и тестирование числа эффекторов}
+
+На рисунке~\ref{fig:exp_d2} и в таблице~\ref{tab:trajectories} представлены результаты 4-шагового авторегрессионного прогнозирования ($K = 4$, $q = 12$, $p = 4$, $h = 8$) на шести характерных последовательностях.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.98\textwidth]{figures/exp_d2_forecast_trajectories.pdf}
+	\caption{Траектории 4-шагового авторегрессионного прогнозирования с сохранением контекстных нейронов ($q = 12$, $K = 4$)}
+	\label{fig:exp_d2}
+\end{figure}
+
+\begin{table}[H]
+	\caption{Сопоставление истинных и спрогнозированных 4-шаговых значений ($n = 13..16$)}
+	\label{tab:trajectories}
+	\centering
+	\footnotesize
+	\setlength{\tabcolsep}{3.5pt}
+	\begin{tabular}{|l|l|l|l|c|}
+		\hline
+		\textbf{Ряд} & \textbf{Шкала} & \textbf{Истина ($n = 13..16$)} & \textbf{Прогноз ($n = 13..16$)} & \textbf{NRMSE} \\
+		\hline
+		\texttt{arithmetic} & \texttt{minmax} & $13,\; 14,\; 15,\; 16$ & $13{,}00,\; 14{,}00,\; 15{,}00,\; 16{,}00$ & 0.20\% \\
+		\texttt{fibonacci}  & \texttt{log\_mm} & $377,\; 610,\; 987,\; 1597$ & $379{,}3,\; 615{,}8,\; 1005{,}6,\; 1639{,}3$ & 0.72\% \\
+		\texttt{factorial}  & \texttt{log\_mm} & $6{,}23{\cdot}10^9 \dots 2{,}09{\cdot}10^{13}$ & $6{,}29{\cdot}10^9 \dots 2{,}42{\cdot}10^{13}$ & 1.16\% \\
+		\texttt{periodic}   & \texttt{minmax} & $1,\; 0,\; -1,\; 0$ & $1{,}001,\; 0{,}001,\; -1{,}001,\; -0{,}001$ & 1.94\% \\
+		\texttt{squares}    & \texttt{minmax} & $169,\; 196,\; 225,\; 256$ & $168{,}7,\; 195{,}4,\; 224{,}9,\; 257{,}4$ & 2.61\% \\
+		\texttt{aperiodic}  & \texttt{minmax} & $0,\; 0,\; 1,\; 0$ & $0{,}34,\; 0{,}46,\; 0{,}17,\; -0{,}04$ & 56.86\% \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Дополнительно проверена пользовательская настройка числа эффекторных нейронов $m \in \{1, 2, 3\}$ ($q = 12$, $p = 4$, $k_J = m$, таблица~\ref{tab:multi_eff}). Увеличение $m$ сокращает число обучающих образов $Q = q - p - m + 1$ (с $8$ до $6$) и усложняет выходное отображение, поэтому при коротком обучающем префиксе одношаговый авторегрессионный режим ($m = 1$) обеспечивает существенно более высокую точность.
+
+\begin{table}[H]
+	\caption{Зависимость числа образов $Q$ и точности 3-шагового прогноза от числа эффекторов $m$ ($q = 12$, $p = 4$)}
+	\label{tab:multi_eff}
+	\centering
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{|c|c|c|c|c|c|}
+		\hline
+		\textbf{$m$} & \textbf{$Q$} & \textbf{\texttt{squares} RMSE} & \textbf{\texttt{squares} NRMSE} & \textbf{\texttt{periodic} RMSE} & \textbf{\texttt{periodic} NRMSE} \\
+		\hline
+		1 & 8 & 0.01625 & 2.03\%  & 0.01643 & 2.05\%  \\
+		2 & 7 & 0.09481 & 11.85\% & 0.16833 & 21.04\% \\
+		3 & 6 & 0.14890 & 18.61\% & 0.30352 & 37.94\% \\
+		\hline
+	\end{tabular}
+\end{table}

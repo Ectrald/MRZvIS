@@ -1,0 +1,97 @@
+\section{Теоретические сведения}
+\label{sec:theory}
+
+\subsection{Математическая модель сети Джордана~-- Элмана}
+
+На дискретном такте $t \in \{0, 1, \dots, Q-1\}$ на вход скрытого слоя сети Джордана~-- Элмана поступает объединенный вектор признаков $\mathbf{u}(t) \in \mathbb{R}^{p + k_E + k_J}$, объединяющий текущее скользящее окно $\mathbf{x}(t) \in \mathbb{R}^p$, вектор контекста Элмана $\mathbf{c}_E(t) \in \mathbb{R}^{k_E}$ ($0 \le k_E \le h$) и вектор контекста Джордана $\mathbf{c}_J(t) \in \mathbb{R}^{k_J}$ ($k_J \ge 0$):
+\begin{equation}
+	\mathbf{u}(t) = \big[\, \mathbf{x}(t) \;\|\; \mathbf{c}_E(t) \;\|\; \mathbf{c}_J(t) \,\big].
+	\label{eq:concat_input}
+\end{equation}
+Взвешенные суммы и выходы скрытого слоя размерности $h$ вычисляются как:
+\begin{equation}
+	\mathbf{s}^{(h)}(t) = \mathbf{u}(t) W_h + \mathbf{b}_h, \qquad \mathbf{h}(t) = F_\alpha\big(\mathbf{s}^{(h)}(t)\big),
+	\label{eq:hidden_forward}
+\end{equation}
+где $W_h \in \mathbb{R}^{(p + k_E + k_J) \times h}$~-- матрица синаптических весов скрытого слоя, $\mathbf{b}_h \in \mathbb{R}^h$~-- вектор смещений. Недовыпрямленная линейная функция активации (Leaky ReLU) и ее производная задаются формулами:
+\begin{equation}
+	F_\alpha(s) = \begin{cases} s, & s \ge 0, \\ \alpha s, & s < 0, \end{cases}
+	\qquad
+	F'_\alpha(s) = \begin{cases} 1, & s \ge 0, \\ \alpha, & s < 0, \end{cases}
+	\qquad \alpha > 0.
+	\label{eq:leaky_relu}
+\end{equation}
+В отличие от стандартной ReLU ($\alpha = 0$), Leaky ReLU сохраняет ненулевой градиент $F'_\alpha(s) = \alpha$ на всей отрицательной полуоси, исключая проблему <<умирающих нейронов>> (dying ReLU), и в отличие от сигмоиды и гиперболического тангенса не имеет верхнего и нижнего насыщения: область ее значений совпадает со всей вещественной прямой $\mathbb{R}$. Это свойство критически важно для экстраполяции монотонно растущих последовательностей за пределы обучающего диапазона.
+
+Выходной (эффекторный) слой размерности $m \ge 1$ формирует прогнозный вектор:
+\begin{equation}
+	\mathbf{s}^{(y)}(t) = \mathbf{h}(t) W_y + \mathbf{b}_y, \qquad
+	\hat{\mathbf{y}}(t) = \begin{cases}
+		\mathbf{s}^{(y)}(t), & \text{линейный эффектор,} \\
+		F_\alpha\big(\mathbf{s}^{(y)}(t)\big), & \text{эффектор Leaky ReLU,}
+	\end{cases}
+	\label{eq:output_forward}
+\end{equation}
+где $W_y \in \mathbb{R}^{h \times m}$, $\mathbf{b}_y \in \mathbb{R}^m$. После вычисления $\mathbf{h}(t)$ и $\hat{\mathbf{y}}(t)$ обновляются контекстные состояния для следующего такта $t + 1$:
+\begin{align}
+	\mathbf{c}_E(t + 1) &= \mathbf{h}_{0:k_E}(t), \nonumber \\
+	\mathbf{c}_J(t + 1) &= \begin{cases}
+		\hat{\mathbf{y}}_{0:k_J}(t) + \gamma_J \mathbf{c}_J(t), & k_J \le m, \\
+		\big[\,\hat{\mathbf{y}}(t) + \gamma_J \mathbf{c}_{J,0:m}(t) \;\|\; \mathbf{c}_{J,0:k_J-m}(t)\,\big], & k_J > m,
+	\end{cases}
+	\label{eq:context_update}
+\end{align}
+где $\gamma_J \in [0, 1)$~-- коэффициент затухания собственной обратной связи контекста Джордана (в базовом режиме $\gamma_J = 0$).
+
+\subsection{Обратное распространение ошибки во времени (BPTT)}
+
+Целевой функцией обучения служит среднеквадратическая ошибка по всем $Q$ упорядоченным обучающим окнам последовательности:
+\begin{equation}
+	L = \frac{1}{Q m} \sum_{t=0}^{Q-1} \big\|\hat{\mathbf{y}}(t) - \mathbf{y}(t)\big\|_2^2.
+	\label{eq:bptt_loss}
+\end{equation}
+При обратном проходе от последнего такта $t = Q - 1$ к начальному $t = 0$ полный градиент по выходу $\hat{\mathbf{y}}(t)$ складывается из непосредственной невязки потерь и градиента, пришедшего по контекстной цепи Джордана с такта $t + 1$:
+\begin{equation}
+	\mathbf{g}_y(t) = \frac{2}{Q m}\big(\hat{\mathbf{y}}(t) - \mathbf{y}(t)\big) + \mathbf{g}_{y \leftarrow c_J}(t + 1), \qquad
+	\boldsymbol{\delta}_y(t) = \mathbf{g}_y(t) \odot F'_{\mathrm{out}}\big(\mathbf{s}^{(y)}(t)\big).
+	\label{eq:bptt_output}
+\end{equation}
+Аналогично полный градиент по скрытому слою $\mathbf{h}(t)$ объединяет вклад выходного слоя и рекуррентный градиент от контекста Элмана с такта $t + 1$:
+\begin{equation}
+	\mathbf{g}_h(t) = \boldsymbol{\delta}_y(t) W_y^T + \big[\,\mathbf{g}_{c_E}(t + 1) \;\|\; \mathbf{0}_{h - k_E}\,\big], \qquad
+	\boldsymbol{\delta}_h(t) = \mathbf{g}_h(t) \odot F'_\alpha\big(\mathbf{s}^{(h)}(t)\big).
+	\label{eq:bptt_hidden}
+\end{equation}
+Суммарные градиенты матриц весов и смещений накапливаются по всем тактам:
+\begin{equation}
+	\nabla_{W_y} L = \sum_{t=0}^{Q-1} \mathbf{h}(t)^T \boldsymbol{\delta}_y(t), \qquad
+	\nabla_{W_h} L = \sum_{t=0}^{Q-1} \mathbf{u}(t)^T \boldsymbol{\delta}_h(t),
+	\label{eq:bptt_grads}
+\end{equation}
+а градиенты, передаваемые на предыдущий такт $t - 1$, извлекаются из соответствующих срезов вектора $\mathbf{g}_u(t) = \boldsymbol{\delta}_h(t) W_h^T$:
+\begin{equation}
+	\mathbf{g}_{c_E}(t) = \mathbf{g}_u(t)_{p : p + k_E}, \qquad
+	\mathbf{g}_{c_J}(t) = \mathbf{g}_u(t)_{p + k_E : p + k_E + k_J} + \mathbf{g}_{c_J \leftarrow c_J}(t + 1).
+	\label{eq:bptt_ctx_grad}
+\end{equation}
+Для предотвращения взрыва градиентов в длинных рекуррентных цепочках применяется отсечение $L_2$-нормы суммарного вектора градиентов по порогу $G_{\max} = 5{,}0$, после чего выполняется адаптивный шаг оптимизатора Adam ($\beta_1 = 0{,}9$, $\beta_2 = 0{,}999$, $\epsilon = 10^{-8}$).
+
+\subsection{Отображение последовательности на область эффекторов}
+
+Хотя область значений функций активации Leaky ReLU и линейного эффектора не ограничена ($(-\infty, +\infty)$), исходные числовые ряды различаются по масштабу на 12 и более порядков (от $2^{-14} \approx 6{,}1 \cdot 10^{-5}$ до $15! \approx 1{,}3 \cdot 10^{12}$). Для численной устойчивости градиентного спуска и размещения всех обучающих эталонов в положительной ветви Leaky ReLU с единичной производной $F'_\alpha(s) = 1$ применяются два обратимых отображения на интервал $[z_{\mathrm{low}}, z_{\mathrm{high}}] = [0{,}1; 0{,}9]$:
+\begin{enumerate}
+	\item \textbf{Аффинное масштабирование (\texttt{minmax}):}
+	\begin{equation}
+		z_n = 0{,}1 + 0{,}8 \cdot \frac{a_n - a_{\min}}{a_{\max} - a_{\min}}, \qquad
+		\hat{a}_n = a_{\min} + \frac{\hat{z}_n - 0{,}1}{0{,}8} \cdot (a_{\max} - a_{\min}),
+		\label{eq:minmax}
+	\end{equation}
+	где $a_{\min}, a_{\max}$ вычисляются строго по обучающему префиксу длины $q$. Данное преобразование сохраняет все линейные и полиномиальные рекуррентные соотношения, а отсутствие верхнего насыщения Leaky ReLU позволяет прогнозу $\hat{z}_{q+r}$ свободно выходить за границу $0{,}9$ при экстраполяции растущих рядов.
+	\item \textbf{Логарифмически-аффинное масштабирование (\texttt{log\_minmax}):}
+	\begin{equation}
+		\tilde{a}_n = \operatorname{sgn}(a_n)\ln(1 + |a_n|), \qquad
+		z_n = 0{,}1 + 0{,}8 \cdot \frac{\tilde{a}_n - \tilde{a}_{\min}}{\tilde{a}_{\max} - \tilde{a}_{\min}},
+		\label{eq:log_minmax}
+	\end{equation}
+	с точным обратным преобразованием $\hat{a}_n = \operatorname{sgn}(\hat{\tilde{a}}_n)\big(\exp(|\hat{\tilde{a}}_n|) - 1\big)$. Оно переводит экспоненциальные ряды ($2^n$, числа Фибоначчи) в почти линейные, а сверхэкспоненциальные (числа Белла, факториал)~-- в гладкие слабо выпуклые кривые, исключая потерю значащих цифр \texttt{float64}.
+\end{enumerate}

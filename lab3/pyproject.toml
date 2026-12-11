@@ -1,0 +1,23 @@
+[project]
+name = "mrzvis-lab5-jordan-elman"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "matplotlib",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+ignore = ["N803", "N806", "RUF001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["jordan_elman", "sequences"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
