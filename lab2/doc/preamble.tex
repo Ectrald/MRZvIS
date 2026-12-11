@@ -1,0 +1,212 @@
+\documentclass[a4paper,14pt,oneside,final]{extreport}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage[T2A]{fontenc}
+\usepackage{graphicx}
+\usepackage{float}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg,.jpeg}
+
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\normalfont\large\bfseries\centering\MakeUppercase}
+\renewcommand{\contentsname}{Содержание}
+\setlength{\cftbeforetoctitleskip}{-1em}
+\setlength{\cftaftertoctitleskip}{1em}
+
+\usepackage[final,hidelinks]{hyperref}
+\usepackage[numbers,square,sort&compress]{natbib}
+\setlength{\bibsep}{0em}
+\PassOptionsToPackage{hyphens}{url}
+
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyphenat}
+\usepackage{listings}
+
+\providecommand{\cyrchar}[1]{#1}
+\lstset{
+	basicstyle=\small\ttfamily,
+	keywordstyle=\color{blue}\bfseries,
+	stringstyle=\color{red!70!black},
+	commentstyle=\color{green!50!black}\itshape,
+	numbers=left,
+	numberstyle=\tiny,
+	stepnumber=1,
+	numbersep=5pt,
+	showspaces=false,
+	showstringspaces=false,
+	frame=single,
+	breaklines=true,
+	breakatwhitespace=true,
+	tabsize=4,
+	literate={{«}}{{\char"BE}}1 {»}{{\char"BF}}1
+	{á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+	{А}{{\cyrchar\CYRA}}1 {Б}{{\cyrchar\CYRB}}1 {В}{{\cyrchar\CYRV}}1
+	{Г}{{\cyrchar\CYRG}}1 {Д}{{\cyrchar\CYRD}}1 {Е}{{\cyrchar\CYRE}}1
+	{Ё}{{\cyrchar\CYRYO}}1 {Ж}{{\cyrchar\CYRZH}}1 {З}{{\cyrchar\CYRZ}}1
+	{И}{{\cyrchar\CYRI}}1 {Й}{{\cyrchar\CYRISHRT}}1 {К}{{\cyrchar\CYRK}}1
+	{Л}{{\cyrchar\CYRL}}1 {М}{{\cyrchar\CYRM}}1 {Н}{{\cyrchar\CYRN}}1
+	{О}{{\cyrchar\CYRO}}1 {П}{{\cyrchar\CYRP}}1 {Р}{{\cyrchar\CYRR}}1
+	{С}{{\cyrchar\CYRS}}1 {Т}{{\cyrchar\CYRT}}1 {У}{{\cyrchar\CYRU}}1
+	{Ф}{{\cyrchar\CYRF}}1 {Х}{{\cyrchar\CYRH}}1 {Ц}{{\cyrchar\CYRC}}1
+	{Ч}{{\cyrchar\CYRCH}}1 {Ш}{{\cyrchar\CYRSH}}1 {Щ}{{\cyrchar\CYRSHCH}}1
+	{Ъ}{{\cyrchar\CYRHRDSN}}1 {Ы}{{\cyrchar\CYRY}}1 {Ь}{{\cyrchar\CYRSFTSN}}1
+	{Э}{{\cyrchar\CYRE}}1 {Ю}{{\cyrchar\CYRYU}}1 {Я}{{\cyrchar\CYRYA}}1
+	{а}{{\cyrchar\cyra}}1 {б}{{\cyrchar\cyrb}}1 {в}{{\cyrchar\cyrv}}1
+	{г}{{\cyrchar\cyrg}}1 {д}{{\cyrchar\cyrd}}1 {е}{{\cyrchar\cyre}}1
+	{ё}{{\cyrchar\cyryo}}1 {ж}{{\cyrchar\cyrzh}}1 {з}{{\cyrchar\cyrz}}1
+	{и}{{\cyrchar\cyri}}1 {й}{{\cyrchar\cyrishrt}}1 {к}{{\cyrchar\cyrk}}1
+	{л}{{\cyrchar\cyrl}}1 {м}{{\cyrchar\cyrm}}1 {н}{{\cyrchar\cyrn}}1
+	{о}{{\cyrchar\cyro}}1 {п}{{\cyrchar\cyrp}}1 {р}{{\cyrchar\cyrr}}1
+	{с}{{\cyrchar\cyrs}}1 {т}{{\cyrchar\cyrt}}1 {у}{{\cyrchar\cyru}}1
+	{ф}{{\cyrchar\cyrf}}1 {х}{{\cyrchar\cyrh}}1 {ц}{{\cyrchar\cyrc}}1
+	{ч}{{\cyrchar\cyrch}}1 {ш}{{\cyrchar\cyrsh}}1 {щ}{{\cyrchar\cyrshch}}1
+	{ъ}{{\cyrchar\cyrhrdsn}}1 {ы}{{\cyrchar\cyry}}1 {ь}{{\cyrchar\cyrsftsn}}1
+	{э}{{\cyrchar\cyre}}1 {ю}{{\cyrchar\cyryu}}1 {я}{{\cyrchar\cyrya}}1
+}
+
+% Настройка отступов в оглавлении
+\setlength{\cftsecindent}{1.5em}
+\setlength{\cftsubsecindent}{3.0em}
+\setlength{\cftsecnumwidth}{2.5em}
+\setlength{\cftsubsecnumwidth}{3.5em}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsubsecfont}{\normalfont}
+
+\addto\extrasrussian{%
+	\def\equationautorefname{формула}%
+	\def\figureautorefname{рисунок}%
+	\def\listingautorefname{листинг}%
+	\def\tableautorefname{таблица}%
+}
+
+\sloppy
+
+\usepackage{microtype}
+\newlength{\fivecharsapprox}
+\setlength{\fivecharsapprox}{6ex}
+
+\usepackage{indentfirst}
+\setlength{\parindent}{\fivecharsapprox}
+
+\usepackage{lscape}
+\usepackage[left=3cm,top=2.0cm,right=1.5cm,bottom=2.7cm]{geometry}
+
+\frenchspacing
+
+\makeatletter
+\renewcommand{\thesection}{\arabic{section}}
+\makeatother
+
+\setcounter{secnumdepth}{3}
+
+\makeatletter
+\renewcommand{\l@section}{\@dottedtocline{1}{0.5em}{1.5em}}
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.7em}{2.5em}}
+\renewcommand{\l@subsubsection}{\@dottedtocline{3}{3.7em}{3.0em}}
+\makeatother
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\thepage}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{
+	\fancyhf{}
+	\rfoot{\thepage}
+}
+
+\makeatletter
+\renewcommand\section{%
+	\@startsection {section}{1}%
+	{\fivecharsapprox}%
+	{1.4em \@plus 0.5ex \@minus .2ex}%
+	{0.9em \@plus .2ex}%
+	{\raggedright\hyphenpenalty=10000\normalfont\large\bfseries\MakeUppercase}}
+\makeatother
+
+\makeatletter
+\renewcommand\subsection{
+	\@startsection{subsection}{2}
+	{\fivecharsapprox}
+	{-1em \@plus -1ex \@minus -.2ex}
+	{1em \@plus .2ex}
+	{\raggedright\hyphenpenalty=10000\normalfont\normalsize\bfseries}}
+\makeatother
+
+\makeatletter
+\renewcommand\subsubsection{
+	\@startsection{subsubsection}{3}%
+	{\fivecharsapprox}%
+	{-1em \@plus -1ex \@minus -.2ex}%
+	{1em \@plus .2ex}
+	{\raggedright\hyphenpenalty=10000\normalfont\normalsize\bfseries}}
+\makeatother
+
+\makeatletter
+\newcommand\sectioncentered{%
+	\clearpage\@startsection {section}{1}%
+	{\z@}%
+	{-1em \@plus -1ex \@minus -.2ex}%
+	{1em \@plus .2ex}%
+	{\centering\hyphenpenalty=10000\normalfont\large\bfseries\MakeUppercase}%
+}
+\makeatother
+
+\usepackage{caption}
+\usepackage{subcaption}
+
+\DeclareCaptionLabelFormat{stbfigure}{Рисунок #2}
+\DeclareCaptionLabelFormat{stbtable}{Таблица #2}
+\DeclareCaptionLabelSeparator{stb}{~--~}
+\captionsetup{labelsep=stb}
+\captionsetup[figure]{labelformat=stbfigure, justification=centering, font={small}}
+\captionsetup[table]{labelformat=stbtable, justification=raggedright, singlelinecheck=false, font={small}}
+
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{array}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\usepackage{calc}
+\setlist{nolistsep}
+\setlist[itemize,0]{itemindent=\parindent + 2.2ex,leftmargin=0ex,label=--}
+\setlist[enumerate,1]{itemindent=\parindent + 2.7ex,leftmargin=0ex}
+\setlist[enumerate,2]{itemindent=\parindent + \parindent - 2.7ex}
+
+\AtBeginDocument{\numberwithin{equation}{section}}
+\AtBeginDocument{\numberwithin{table}{section}}
+\AtBeginDocument{\numberwithin{figure}{section}}
+
+\def\hyph{-\penalty0\hskip0pt\relax}
+
+\makeatletter
+\renewenvironment{thebibliography}[1]
+{\sectioncentered*{Список использованных источников}
+	\@mkboth{\MakeUppercase\refname}{\MakeUppercase\refname}%
+	\addcontentsline{toc}{section}{Список использованных источников}%
+	\list{\@biblabel{\@arabic\c@enumiv}}%
+	{\settowidth\labelwidth{\@biblabel{#1}}%
+		\setlength{\itemindent}{\dimexpr\labelwidth+\labelsep+1em}
+		\leftmargin\z@
+		\@openbib@code
+		\usecounter{enumiv}%
+		\let\p@enumiv\@empty
+		\renewcommand\theenumiv{\@arabic\c@enumiv}}%
+	\sloppy
+	\clubpenalty4000
+	\@clubpenalty \clubpenalty
+	\widowpenalty4000%
+	\sfcode`\.\@m}
+{\def\@noitemerr
+	{\@latex@warning{Empty `thebibliography' environment}}%
+	\endlist}
+\makeatother
+
+\setcounter{tocdepth}{2}
