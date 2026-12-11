@@ -1,0 +1,676 @@
+{
+  "q": 4096,
+  "n": 48,
+  "baseline": {
+    "smooth": {
+      "q": 4096,
+      "n": 48,
+      "p": 16,
+      "z_ratio": 2.965161523843996,
+      "epochs": 3,
+      "reached": true,
+      "final_sse": 30.80842786154161,
+      "final_rmse": 0.01770309393084556,
+      "final_psnr": 41.05961643952256,
+      "t_train_np": 0.1659927829996377,
+      "t_recon_np": 0.16784124900004826,
+      "t_train_py": 3.531786727000508,
+      "t_recon_py": 0.5079615040003773,
+      "py_epochs": 3,
+      "py_final_sse": 28.370571851929657
+    },
+    "geometric": {
+      "q": 4096,
+      "n": 48,
+      "p": 16,
+      "z_ratio": 2.965161523843996,
+      "epochs": 40,
+      "reached": true,
+      "final_sse": 199.74168625984095,
+      "final_rmse": 0.045076351949604854,
+      "final_psnr": 32.94162469049425,
+      "t_train_np": 2.090654781000012,
+      "t_recon_np": 0.16327618899958907,
+      "t_train_py": 56.077284899000006,
+      "t_recon_py": 0.5356580640000175,
+      "py_epochs": 48,
+      "py_final_sse": 198.9156323745852
+    },
+    "texture": {
+      "q": 4096,
+      "n": 48,
+      "p": 16,
+      "z_ratio": 2.965161523843996,
+      "epochs": 4,
+      "reached": true,
+      "final_sse": 188.86918612284336,
+      "final_rmse": 0.04383237062152825,
+      "final_psnr": 33.18470072150687,
+      "t_train_np": 0.22398551599962957,
+      "t_recon_np": 0.16700189499988483,
+      "t_train_py": 5.829919097999664,
+      "t_recon_py": 0.5309855670002435,
+      "py_epochs": 5,
+      "py_final_sse": 183.42212150677057
+    }
+  },
+  "exp1": {
+    "target_sse": 200.0,
+    "max_epochs": 250,
+    "results": [
+      {
+        "alpha": 0.0002,
+        "smooth": {
+          "epochs": 8,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 96.09396636806063,
+          "final_psnr": 36.11935061344214
+        },
+        "geometric": {
+          "epochs": 193,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 199.9222563369455,
+          "final_psnr": 32.93770036382571
+        },
+        "texture": {
+          "epochs": 18,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 199.23943042317612,
+          "final_psnr": 32.952558894869746
+        }
+      },
+      {
+        "alpha": 0.0005,
+        "smooth": {
+          "epochs": 4,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 114.99700133584714,
+          "final_psnr": 35.33944665177852
+        },
+        "geometric": {
+          "epochs": 78,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 199.99877369540505,
+          "final_psnr": 32.93603848238119
+        },
+        "texture": {
+          "epochs": 8,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 184.66407713490042,
+          "final_psnr": 33.28248761037792
+        }
+      },
+      {
+        "alpha": 0.001,
+        "smooth": {
+          "epochs": 3,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 30.80842786154161,
+          "final_psnr": 41.05961643952256
+        },
+        "geometric": {
+          "epochs": 40,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 199.74168625984095,
+          "final_psnr": 32.94162469049425
+        },
+        "texture": {
+          "epochs": 4,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 188.86918612284336,
+          "final_psnr": 33.18470072150687
+        }
+      },
+      {
+        "alpha": 0.002,
+        "smooth": {
+          "epochs": 2,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 23.473796349186287,
+          "final_psnr": 42.240478485381345
+        },
+        "geometric": {
+          "epochs": 22,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 196.12486403002407,
+          "final_psnr": 33.02098525501098
+        },
+        "texture": {
+          "epochs": 2,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 192.32900515106763,
+          "final_psnr": 33.105863958476604
+        }
+      },
+      {
+        "alpha": 0.005,
+        "smooth": {
+          "epochs": 1,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 24.692824894278687,
+          "final_psnr": 42.02060404326985
+        },
+        "geometric": {
+          "epochs": 10,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 198.68195075023573,
+          "final_psnr": 32.964727655614276
+        },
+        "texture": {
+          "epochs": 1,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 198.14793161656038,
+          "final_psnr": 32.976416377320504
+        }
+      },
+      {
+        "alpha": 0.01,
+        "smooth": {
+          "epochs": 1,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 21.304971590022383,
+          "final_psnr": 42.66150221598059
+        },
+        "geometric": {
+          "epochs": 7,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 183.3051795957833,
+          "final_psnr": 33.31456444151588
+        },
+        "texture": {
+          "epochs": 2,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 120.96865610540607,
+          "final_psnr": 35.11958325102955
+        }
+      },
+      {
+        "alpha": 0.015,
+        "smooth": {
+          "epochs": 1,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 21.964635836202167,
+          "final_psnr": 42.529071737537826
+        },
+        "geometric": {
+          "epochs": 6,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 176.36890649724634,
+          "final_psnr": 33.48209158754288
+        },
+        "texture": {
+          "epochs": 2,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 81.91097348884907,
+          "final_psnr": 36.81289093576453
+        }
+      },
+      {
+        "alpha": 0.02,
+        "smooth": {
+          "epochs": 1,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 22.8273043900137,
+          "final_psnr": 42.36176551061624
+        },
+        "geometric": {
+          "epochs": 5,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 186.15752388370532,
+          "final_psnr": 33.247505873229706
+        },
+        "texture": {
+          "epochs": 1,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 186.60493115233356,
+          "final_psnr": 33.23708064941173
+        }
+      },
+      {
+        "alpha": 0.03,
+        "smooth": {
+          "epochs": 250,
+          "reached": false,
+          "diverged": true,
+          "final_sse": null,
+          "final_psnr": null
+        },
+        "geometric": {
+          "epochs": 9,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 194.8349174973022,
+          "final_psnr": 33.04964389052723
+        },
+        "texture": {
+          "epochs": 1,
+          "reached": true,
+          "diverged": false,
+          "final_sse": 138.9996019734695,
+          "final_psnr": 34.516176243573724
+        }
+      }
+    ]
+  },
+  "exp2": {
+    "target_sse": 200.0,
+    "max_epochs": 250,
+    "results": [
+      {
+        "p": 4,
+        "z_ratio": 11.859572927976837,
+        "smooth": {
+          "epochs": 3,
+          "reached": true,
+          "final_sse": 73.89338185625076,
+          "final_psnr": 37.260256377683966
+        },
+        "geometric": {
+          "epochs": 250,
+          "reached": false,
+          "final_sse": 800.2570844373201,
+          "final_psnr": 26.914016534946196
+        },
+        "texture": {
+          "epochs": 250,
+          "reached": false,
+          "final_sse": 3034.756176656163,
+          "final_psnr": 21.125073769919524
+        }
+      },
+      {
+        "p": 8,
+        "z_ratio": 5.930144175665078,
+        "smooth": {
+          "epochs": 3,
+          "reached": true,
+          "final_sse": 29.398898906101046,
+          "final_psnr": 41.263001161720354
+        },
+        "geometric": {
+          "epochs": 250,
+          "reached": false,
+          "final_sse": 323.75039910441075,
+          "final_psnr": 30.844208685396982
+        },
+        "texture": {
+          "epochs": 6,
+          "reached": true,
+          "final_sse": 192.88264628135536,
+          "final_psnr": 33.093380252311306
+        }
+      },
+      {
+        "p": 12,
+        "z_ratio": 3.953508948320933,
+        "smooth": {
+          "epochs": 2,
+          "reached": true,
+          "final_sse": 146.56815714565943,
+          "final_psnr": 34.2859155366306
+        },
+        "geometric": {
+          "epochs": 58,
+          "reached": true,
+          "final_sse": 199.5692895716758,
+          "final_psnr": 32.94537469685781
+        },
+        "texture": {
+          "epochs": 6,
+          "reached": true,
+          "final_sse": 182.77419261744507,
+          "final_psnr": 33.32716306869232
+        }
+      },
+      {
+        "p": 16,
+        "z_ratio": 2.965161523843996,
+        "smooth": {
+          "epochs": 3,
+          "reached": true,
+          "final_sse": 30.80842786154161,
+          "final_psnr": 41.05961643952256
+        },
+        "geometric": {
+          "epochs": 40,
+          "reached": true,
+          "final_sse": 199.74168625984095,
+          "final_psnr": 32.94162469049425
+        },
+        "texture": {
+          "epochs": 4,
+          "reached": true,
+          "final_sse": 188.86918612284336,
+          "final_psnr": 33.18470072150687
+        }
+      },
+      {
+        "p": 20,
+        "z_ratio": 2.3721435293549864,
+        "smooth": {
+          "epochs": 3,
+          "reached": true,
+          "final_sse": 28.82090275769366,
+          "final_psnr": 41.349236009018746
+        },
+        "geometric": {
+          "epochs": 39,
+          "reached": true,
+          "final_sse": 198.3936035751158,
+          "final_psnr": 32.97103515088439
+        },
+        "texture": {
+          "epochs": 4,
+          "reached": true,
+          "final_sse": 188.6711853969298,
+          "final_psnr": 33.1892560293387
+        }
+      },
+      {
+        "p": 24,
+        "z_ratio": 1.9767942246978625,
+        "smooth": {
+          "epochs": 3,
+          "reached": true,
+          "final_sse": 26.764728999566792,
+          "final_psnr": 41.67068330619802
+        },
+        "geometric": {
+          "epochs": 33,
+          "reached": true,
+          "final_sse": 199.24211577234107,
+          "final_psnr": 32.952500361051285
+        },
+        "texture": {
+          "epochs": 5,
+          "reached": true,
+          "final_sse": 174.9891395968303,
+          "final_psnr": 33.516200852326435
+        }
+      },
+      {
+        "p": 32,
+        "z_ratio": 1.4826031219365055,
+        "smooth": {
+          "epochs": 2,
+          "reached": true,
+          "final_sse": 105.69328281239643,
+          "final_psnr": 35.70583793796498
+        },
+        "geometric": {
+          "epochs": 28,
+          "reached": true,
+          "final_sse": 197.22132723768178,
+          "final_psnr": 32.996773038665765
+        },
+        "texture": {
+          "epochs": 4,
+          "reached": true,
+          "final_sse": 177.0294609716231,
+          "final_psnr": 33.465856340087676
+        }
+      }
+    ]
+  },
+  "exp3": {
+    "target_sse": 200.0,
+    "results": {
+      "smooth": {
+        "epochs": 3,
+        "reached": true,
+        "final_sse": 30.80842786154161,
+        "final_rmse": 0.01770309393084556,
+        "final_psnr": 41.05961643952256
+      },
+      "geometric": {
+        "epochs": 40,
+        "reached": true,
+        "final_sse": 199.74168625984095,
+        "final_rmse": 0.045076351949604854,
+        "final_psnr": 32.94162469049425
+      },
+      "texture": {
+        "epochs": 4,
+        "reached": true,
+        "final_sse": 188.86918612284336,
+        "final_rmse": 0.04383237062152825,
+        "final_psnr": 33.18470072150687
+      }
+    }
+  },
+  "exp4": {
+    "max_epochs": 250,
+    "results": [
+      {
+        "e_max": 2000.0,
+        "smooth": {
+          "epochs": 2,
+          "reached": true,
+          "final_sse": 352.10795758491304
+        },
+        "geometric": {
+          "epochs": 2,
+          "reached": true,
+          "final_sse": 1026.5997684974411
+        },
+        "texture": {
+          "epochs": 1,
+          "reached": true,
+          "final_sse": 1890.6558729397088
+        }
+      },
+      {
+        "e_max": 1000.0,
+        "smooth": {
+          "epochs": 2,
+          "reached": true,
+          "final_sse": 352.10795758491304
+        },
+        "geometric": {
+          "epochs": 3,
+          "reached": true,
+          "final_sse": 969.4567837702239
+        },
+        "texture": {
+          "epochs": 2,
+          "reached": true,
+          "final_sse": 964.2630006351923
+        }
+      },
+      {
+        "e_max": 600.0,
+        "smooth": {
+          "epochs": 2,
+          "reached": true,
+          "final_sse": 352.10795758491304
+        },
+        "geometric": {
+          "epochs": 8,
+          "reached": true,
+          "final_sse": 571.2215195886862
+        },
+        "texture": {
+          "epochs": 3,
+          "reached": true,
+          "final_sse": 320.1928381374772
+        }
+      },
+      {
+        "e_max": 400.0,
+        "smooth": {
+          "epochs": 2,
+          "reached": true,
+          "final_sse": 352.10795758491304
+        },
+        "geometric": {
+          "epochs": 13,
+          "reached": true,
+          "final_sse": 394.31468650012255
+        },
+        "texture": {
+          "epochs": 3,
+          "reached": true,
+          "final_sse": 320.1928381374772
+        }
+      },
+      {
+        "e_max": 300.0,
+        "smooth": {
+          "epochs": 3,
+          "reached": true,
+          "final_sse": 30.80842786154161
+        },
+        "geometric": {
+          "epochs": 20,
+          "reached": true,
+          "final_sse": 295.9773743999357
+        },
+        "texture": {
+          "epochs": 4,
+          "reached": true,
+          "final_sse": 188.86918612284336
+        }
+      },
+      {
+        "e_max": 200.0,
+        "smooth": {
+          "epochs": 3,
+          "reached": true,
+          "final_sse": 30.80842786154161
+        },
+        "geometric": {
+          "epochs": 40,
+          "reached": true,
+          "final_sse": 199.74168625984095
+        },
+        "texture": {
+          "epochs": 4,
+          "reached": true,
+          "final_sse": 188.86918612284336
+        }
+      },
+      {
+        "e_max": 150.0,
+        "smooth": {
+          "epochs": 3,
+          "reached": true,
+          "final_sse": 30.80842786154161
+        },
+        "geometric": {
+          "epochs": 71,
+          "reached": true,
+          "final_sse": 149.7402861062886
+        },
+        "texture": {
+          "epochs": 10,
+          "reached": true,
+          "final_sse": 144.1702128549643
+        }
+      },
+      {
+        "e_max": 100.0,
+        "smooth": {
+          "epochs": 3,
+          "reached": true,
+          "final_sse": 30.80842786154161
+        },
+        "geometric": {
+          "epochs": 250,
+          "reached": false,
+          "final_sse": 112.31422170207718
+        },
+        "texture": {
+          "epochs": 16,
+          "reached": true,
+          "final_sse": 98.70593565710911
+        }
+      },
+      {
+        "e_max": 50.0,
+        "smooth": {
+          "epochs": 3,
+          "reached": true,
+          "final_sse": 30.80842786154161
+        },
+        "geometric": {
+          "epochs": 250,
+          "reached": false,
+          "final_sse": 112.31422170207718
+        },
+        "texture": {
+          "epochs": 38,
+          "reached": true,
+          "final_sse": 49.28060670868581
+        }
+      },
+      {
+        "e_max": 25.0,
+        "smooth": {
+          "epochs": 4,
+          "reached": true,
+          "final_sse": 24.464998639620525
+        },
+        "geometric": {
+          "epochs": 250,
+          "reached": false,
+          "final_sse": 112.31422170207718
+        },
+        "texture": {
+          "epochs": 100,
+          "reached": true,
+          "final_sse": 24.75091952279609
+        }
+      }
+    ]
+  },
+  "visual_metrics": {
+    "smooth": {
+      "file_size_bytes": 196662,
+      "z_ratio": 2.965161523843996,
+      "epochs": 70,
+      "final_sse": 22.60893668145195,
+      "final_rmse": 0.015165421100861746,
+      "final_psnr": 42.40351043440269
+    },
+    "geometric": {
+      "file_size_bytes": 196662,
+      "z_ratio": 2.965161523843996,
+      "epochs": 70,
+      "final_sse": 150.7148992494409,
+      "final_rmse": 0.03915547519162685,
+      "final_psnr": 34.164749934440685
+    },
+    "texture": {
+      "file_size_bytes": 196662,
+      "z_ratio": 2.965161523843996,
+      "epochs": 70,
+      "final_sse": 38.372741820405125,
+      "final_rmse": 0.019757219325052366,
+      "final_psnr": 40.10608349363623
+    }
+  }
+}

@@ -1,0 +1,143 @@
+\section{Графики зависимостей}
+
+Во всех четырех сериях экспериментов использованы изображения размером $256 \times 256$ пикселей, разбитые на $Q = 4096$ блоков размером $4 \times 4$ ($n = 48$). Предельный ресурс обучения в сериях A, B и D задавался равным $T_{\max} = 250$ эпохам.
+
+\subsection{Семейство A: зависимость $T$ от $\alpha$}
+
+При фиксированной размерности скрытого слоя $p = 16$ ($Z = 2{,}97$) и пороге ошибки $E_{\max} = 200$ исследовано влияние коэффициента обучения $\alpha \in [0{,}0002; 0{,}03]$ на число эпох $T$ до достижения порога (рисунок~\ref{fig:family_a}, таблица~\ref{tab:family_a}).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.82\textwidth]{figures/q1_learning_rate.pdf}
+	\caption{Семейство A: зависимость числа эпох $T$ от коэффициента обучения $\alpha$ ($E_{\max} = 200$)}
+	\label{fig:family_a}
+\end{figure}
+
+\begin{table}[H]
+	\caption{Число эпох до достижения $E_{\max} = 200$ при различных значениях $\alpha$}
+	\label{tab:family_a}
+	\centering
+	\small
+	\setlength{\tabcolsep}{6pt}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		\textbf{$\alpha$} & \textbf{\texttt{smooth.bmp}} & \textbf{\texttt{texture.bmp}} & \textbf{\texttt{geometric.bmp}} \\
+		\hline
+		0.0002 & 8  & 18 & 193 \\
+		0.0005 & 4  & 8  & 78  \\
+		0.0010 & 3  & 4  & 40  \\
+		0.0020 & 2  & 2  & 22  \\
+		0.0050 & 1  & 1  & 10  \\
+		0.0100 & 1  & 2  & 7   \\
+		0.0150 & 1  & 2  & 6   \\
+		0.0200 & 1  & 1  & 5   \\
+		0.0300 & расхождение & 1 & 9 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+На изображении \texttt{geometric.bmp} четко прослеживается минимум при $\alpha^* \approx 0{,}02$ ($T = 5$), после которого при $\alpha = 0{,}03$ число эпох вновь возрастает до $9$, а на \texttt{smooth.bmp} при $\alpha = 0{,}03$ происходит численное переполнение (расхождение градиентного спуска).
+
+\subsection{Семейство B: зависимость $T$ от $Z$}
+
+При постоянном шаге обучения $\alpha = 0{,}001$ и пороге $E_{\max} = 200$ варьировалось число нейронов скрытого слоя $p \in \{4, 8, 12, 16, 20, 24, 32\}$, что соответствует изменению коэффициента сжатия $Z \in [1{,}48; 11{,}86]$ (рисунки~\ref{fig:family_b_epochs} и~\ref{fig:family_b_err}, таблица~\ref{tab:family_b}).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.80\textwidth]{figures/q2_compression_ratio.pdf}
+	\caption{Семейство B: зависимость числа эпох $T$ до достижения порога $E_{\max} = 200$ от коэффициента сжатия $Z$}
+	\label{fig:family_b_epochs}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.80\textwidth]{figures/q2_error_vs_z.pdf}
+	\caption{Зависимость итоговой суммарной ошибки $E$ от коэффициента сжатия $Z$}
+	\label{fig:family_b_err}
+\end{figure}
+
+\begin{table}[H]
+	\caption{Число эпох $T$ и итоговая ошибка при различных $p$ и $Z$ ($\alpha = 0{,}001$, $E_{\max} = 200$)}
+	\label{tab:family_b}
+	\centering
+	\small
+	\setlength{\tabcolsep}{5pt}
+	\begin{tabular}{|c|c|c|c|c|}
+		\hline
+		\textbf{$p$} & \textbf{Коэф. сжатия $Z$} & \textbf{\texttt{smooth.bmp}} & \textbf{\texttt{texture.bmp}} & \textbf{\texttt{geometric.bmp}} \\
+		\hline
+		4  & 11.86 & 3 & --- ($E = 3034{,}76$) & --- ($E = 800{,}26$) \\
+		8  & 5.93  & 3 & 6  & --- ($E = 323{,}75$) \\
+		12 & 3.95  & 2 & 6  & 58 \\
+		16 & 2.97  & 3 & 4  & 40 \\
+		20 & 2.37  & 3 & 4  & 39 \\
+		24 & 1.98  & 3 & 5  & 33 \\
+		32 & 1.48  & 2 & 4  & 28 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Прочерк означает, что порог $E_{\max} = 200$ не достигнут за $T_{\max} = 250$ эпох, так как при чрезмерно высоком $Z$ нижняя граница ошибки линейного приближения превышает заданный порог.
+
+\subsection{Семейство C: зависимость $T$ от вида изображения}
+
+При фиксированных параметрах ($p = 16$, $Z = 2{,}97$, $\alpha = 0{,}001$, $E_{\max} = 200$) сопоставлены скорость сходимости и итоговые метрики для трех типов графических сцен (рисунок~\ref{fig:family_c}, таблица~\ref{tab:family_c}).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{figures/q3_image_types.pdf}
+	\caption{Семейство C: (а) число эпох $T$ до порога $E_{\max} = 200$ и (б) кривые сходимости $E(t)$ для различных типов изображений}
+	\label{fig:family_c}
+\end{figure}
+
+\begin{table}[H]
+	\caption{Сравнение сходимости по типам изображений ($p = 16$, $Z = 2{,}97$, $\alpha = 0{,}001$, $E_{\max} = 200$)}
+	\label{tab:family_c}
+	\centering
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{|l|l|c|c|c|c|}
+		\hline
+		\textbf{Изображение} & \textbf{Характер сцены} & \textbf{Эпох $T$} & \textbf{Ошибка $E$} & \textbf{RMSE} & \textbf{\makecell{PSNR,\\дБ}} \\
+		\hline
+		\texttt{smooth.bmp}    & Плавный градиент    & 3  & 30.81  & 0.0177 & 41.06 \\
+		\texttt{texture.bmp}   & Регулярная текстура & 4  & 188.87 & 0.0438 & 33.18 \\
+		\texttt{geometric.bmp} & Резкие контуры      & 40 & 199.74 & 0.0451 & 32.94 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsection{Семейство D: зависимость $T$ от порога ошибки $E_{\max}$}
+
+При фиксированных параметрах ($p = 16$, $Z = 2{,}97$, $\alpha = 0{,}001$) порог останова $E_{\max}$ варьировался в интервале от $2000$ до $25$ (рисунок~\ref{fig:family_d}, таблица~\ref{tab:family_d}).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.82\textwidth]{figures/q4_target_error.pdf}
+	\caption{Семейство D: зависимость числа эпох $T$ от величины порога ошибки $E_{\max}$}
+	\label{fig:family_d}
+\end{figure}
+
+\begin{table}[H]
+	\caption{Число эпох $T$ при различных значениях порога $E_{\max}$ ($\alpha = 0{,}001$, $p = 16$)}
+	\label{tab:family_d}
+	\centering
+	\small
+	\setlength{\tabcolsep}{6pt}
+	\begin{tabular}{|c|c|c|c|}
+		\hline
+		\textbf{Порог $E_{\max}$} & \textbf{\texttt{smooth.bmp}} & \textbf{\texttt{texture.bmp}} & \textbf{\texttt{geometric.bmp}} \\
+		\hline
+		2000 & 2 & 1   & 2  \\
+		1000 & 2 & 2   & 3  \\
+		600  & 2 & 3   & 8  \\
+		400  & 2 & 3   & 13 \\
+		300  & 3 & 4   & 20 \\
+		200  & 3 & 4   & 40 \\
+		150  & 3 & 10  & 71 \\
+		100  & 3 & 16  & --- ($E = 112{,}31$) \\
+		50   & 3 & 38  & --- ($E = 112{,}31$) \\
+		25   & 4 & 100 & --- ($E = 112{,}31$) \\
+		\hline
+	\end{tabular}
+\end{table}
